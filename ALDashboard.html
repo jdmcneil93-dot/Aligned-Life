@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aligned Life — Finances, Growth & Wellness</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23f7f5f0' stroke='%238c6d3f' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia, serif' font-size='24' font-weight='bold' fill='%238c6d3f'%3ECM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-body: #f7f5f0;
+      --bg-surface: #ffffff;
+      --bg-subtle: #efece4;
+      --bg-hover: #f3efe6;
+      --border-color: #e2dcd0;
+      --border-strong: #cfc6b4;
+      --text-primary: #1c1b18;
+      --text-secondary: #5c584f;
+      --text-muted: #8a8477;
+      --accent-primary: #8c6d3f;
+      --accent-primary-hover: #735830;
+      --accent-soft: rgba(140, 109, 63, 0.12);
+      --accent-secondary: #2c4c3b;
+      --accent-secondary-soft: rgba(44, 76, 59, 0.12);
+      --success: #2c6e49;
+      --success-bg: rgba(44, 110, 73, 0.12);
+      --warning: #b07219;
+      --warning-bg: rgba(176, 114, 25, 0.12);
+      --danger: #a63a3a;
+      --danger-bg: rgba(166, 58, 58, 0.12);
+      --shadow-sm: 0 2px 8px rgba(28, 27, 24, 0.04);
+      --shadow-md: 0 8px 24px rgba(28, 27, 24, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #111110;
+      --bg-surface: #191816;
+      --bg-subtle: #23211e;
+      --bg-hover: #2a2824;
+      --border-color: #2f2c27;
+      --border-strong: #423e37;
+      --text-primary: #f2efe9;
+      --text-secondary: #b5afa2;
+      --text-muted: #7d776b;
+      --accent-primary: #cfa968;
+      --accent-primary-hover: #dfc088;
+      --accent-soft: rgba(207, 169, 104, 0.14);
+      --accent-secondary: #68a383;
+      --accent-secondary-soft: rgba(104, 163, 131, 0.14);
+      --success: #5cb884;
+      --success-bg: rgba(92, 184, 132, 0.14);
+      --warning: #e09f3e;
+      --warning-bg: rgba(224, 159, 62, 0.14);
+      --danger: #e06c6c;
+      --danger-bg: rgba(224, 108, 108, 0.14);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.5;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      min-height: 100vh;
+    }
+
+    /* Header & Topbar */
+    .topbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1.1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--accent-primary);
+      background: var(--accent-soft);
+    }
+
+    .brand-title h1 {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+    }
+
+    .brand-title p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.9rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--border-strong);
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #111110;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+      border-color: var(--accent-primary-hover);
+    }
+
+    .btn-sm {
+      padding: 0.32rem 0.65rem;
+      font-size: 0.76rem;
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-bg);
+    }
+
+    input, select, textarea {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-primary);
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      max-width: 1400px;
+      margin: 1.25rem auto 0;
+      padding: 0 2rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.35rem;
+      border-bottom: 1px solid var(--border-color);
+      overflow-x: auto;
+      padding-bottom: 1px;
+    }
+
+    .tab-btn {
+      padding: 0.7rem 1.15rem;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      color: var(--accent-primary);
+      border-bottom-color: var(--accent-primary);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.75rem 2rem 3.5rem;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.25s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 1.5rem;
+      gap: 1rem;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .section-header p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.35rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .kpi-value {
+      font-family: var(--font-serif);
+      font-size: 1.95rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text-primary);
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 0.4rem;
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 1.35rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 600;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.85rem;
+      align-items: end;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th {
+      text-align: left;
+      padding: 0.75rem 0.85rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    td {
+      padding: 0.85rem;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--bg-hover); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .badge-success { background: var(--success-bg); color: var(--success); }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); }
+    .badge-danger { background: var(--danger-bg); color: var(--danger); }
+    .badge-neutral { background: var(--bg-subtle); color: var(--text-secondary); }
+    .badge-gold { background: var(--accent-soft); color: var(--accent-primary); }
+
+    /* Progress Bars */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent-primary);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Habit Tracker Matrix */
+    .habit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: 0.75rem;
+      background: var(--bg-surface);
+      gap: 1rem;
+    }
+
+    .habit-days {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .day-pill {
+      width: 36px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      transition: all 0.15s ease;
+    }
+
+    .day-pill.done {
+      background: var(--accent-secondary);
+      border-color: var(--accent-secondary);
+      color: #ffffff;
+    }
+
+    .day-pill span.check {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    /* Mood Selector */
+    .mood-options {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+    }
+
+    .mood-btn {
+      padding: 0.65rem 0.4rem;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: var(--bg-body);
+      color: var(--text-secondary);
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .mood-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .mood-btn .score {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag-chip {
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-body);
+      font-size: 0.76rem;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+
+    .tag-chip.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .tag-chip.active { color: #111110; }
+
+    /* Chart Container */
+    .chart-box {
+      position: relative;
+      height: 270px;
+      width: 100%;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      max-width: 540px;
+      width: 100%;
+      padding: 1.6rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (max-width: 640px) {
+      .topbar, .nav-bar, .container { padding-left: 1rem; padding-right: 1rem; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-monogram" aria-label="CM Monogram">CM</div>
+        <div class="brand-title">
+          <h1>Aligned Life</h1>
+          <p>Finances &bull; Billing &bull; Library &bull; Education &bull; Habits &bull; Wellness</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <select id="monthFilter" aria-label="Filter by Month">
+          <option value="ALL">All Months</option>
+          <option value="2026-11" selected>November 2026</option>
+          <option value="2026-10">October 2026</option>
+          <option value="2026-09">September 2026</option>
+        </select>
+        <button class="btn" id="themeToggle" title="Switch Light/Dark Theme">&#9788; Theme</button>
+        <button class="btn" id="exportBtn">Export JSON</button>
+        <label class="btn" style="cursor:pointer;">
+          Import JSON
+          <input type="file" id="importInput" accept=".json" style="display:none;" />
+        </label>
+        <button class="btn btn-danger" id="resetDemoBtn">Reset Demo</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-bar">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview">Executive Overview</button>
+      <button class="tab-btn" data-tab="finances">Monthly Finances</button>
+      <button class="tab-btn" data-tab="billing">Billing &amp; Subscriptions</button>
+      <button class="tab-btn" data-tab="books">Books Read</button>
+      <button class="tab-btn" data-tab="education">Self-Education</button>
+      <button class="tab-btn" data-tab="habits">Habit Tracker</button>
+      <button class="tab-btn" data-tab="wellness">Mental Health &amp; Mood</button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- 1. EXECUTIVE OVERVIEW -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="section-header">
+        <div>
+          <h2>Executive Overview</h2>
+          <p>Holistic snapshot of your capital, recurring obligations, intellectual growth, and daily well-being.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="overviewKpis"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Monthly Cash Flow</h3>
+            <span class="badge badge-gold">Income vs. Expenses</span>
+          </div>
+          <div class="chart-box"><canvas id="cashflowChart"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Expense Allocation</h3>
+            <span class="badge badge-neutral" id="expenseChartLabel">Selected Period</span>
+          </div>
+          <div class="chart-box"><canvas id="expenseCategoryChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Upcoming &amp; Due Bills</h3>
+            <span class="badge badge-warning" id="upcomingCountBadge">0 Due</span>
+          </div>
+          <div id="overviewBillsList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Today's Habit Rituals</h3>
+            <span class="badge badge-success" id="todayHabitBadge">0/0 Done</span>
+          </div>
+          <div id="overviewHabitsList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Active Learning &amp; Reading</h3>
+            <span class="badge badge-gold">In Progress</span>
+          </div>
+          <div id="overviewGrowthList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MONTHLY FINANCES -->
+    <section id="tab-finances" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Monthly Finances Ledger</h2>
+          <p>Record income streams and operational or personal expenses with real-time net balance calculation.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="card-header"><h3 class="card-title">Log Transaction</h3></div>
+        <form id="financeForm" class="form-grid">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="finDate" required />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <input type="text" id="finDesc" placeholder="e.g., Royalty Payout, Client Retainer" required />
+          </div>
+          <div class="form-group">
+            <label>Type</label>
+            <select id="finType">
+              <option value="Income">Income (+)</option>
+              <option value="Expense">Expense (-)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="finCategory">
+              <option value="Publishing & Sales">Publishing &amp; Sales</option>
+              <option value="Client Services">Client Services</option>
+              <option value="Software & Tools">Software &amp; Tools</option>
+              <option value="Housing & Utilities">Housing &amp; Utilities</option>
+              <option value="Wellness & Groceries">Wellness &amp; Groceries</option>
+              <option value="Education & Books">Education &amp; Books</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Amount ($)</label>
+            <input type="number" step="0.01" min="0.01" id="finAmount" placeholder="0.00" required />
+          </div>
+          <div class="form-group">
+            <button type="submit" class="btn btn-primary">Add Entry</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Transaction History</h3>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <input type="text" id="finSearch" placeholder="Search ledger..." />
+            <select id="finTypeFilter">
+              <option value="ALL">All Types</option>
+              <option value="Income">Income Only</option>
+              <option value="Expense">Expenses Only</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="financeTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BILLING & SUBSCRIPTIONS -->
+    <section id="tab-billing" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Billing History &amp; Subscriptions</h2>
+          <p>Monitor recurring overhead, due dates, and payment status. Click any status pill to toggle.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="billingKpis"></div>
+
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="card-header"><h3 class="card-title">Add Bill or Subscription</h3></div>
+        <form id="billForm" class="form-grid">
+          <div class="form-group">
+            <label>Vendor / Service</label>
+            <input type="text" id="billVendor" placeholder="e.g., Adobe Creative Cloud" required />
+          </div>
+          <div class="form-group">
+            <label>Amount ($)</label>
+            <input type="number" step="0.01" min="0.01" id="billAmount" placeholder="0.00" required />
+          </div>
+          <div class="form-group">
+            <label>Billing Cycle</label>
+            <select id="billCycle">
+              <option value="Monthly">Monthly</option>
+              <option value="Annual">Annual</option>
+              <option value="Quarterly">Quarterly</option>
+              <option value="One-Time">One-Time</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Due Date</label>
+            <input type="date" id="billDue" required />
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="billStatus">
+              <option value="Upcoming">Upcoming</option>
+              <option value="Paid">Paid</option>
+              <option value="Overdue">Overdue</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <button type="submit" class="btn btn-primary">Save Bill</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Billing Ledger</h3></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Vendor</th>
+                <th>Cycle</th>
+                <th>Due Date</th>
+                <th>Amount</th>
+                <th>Status (Click to Toggle)</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="billingTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BOOKS READ -->
+    <section id="tab-books" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Personal Library &amp; Reading Log</h2>
+          <p>Curate your reading list, log completion progress, ratings, and distilled takeaways.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="card-header"><h3 class="card-title">Add Book to Library</h3></div>
+        <form id="bookForm" class="form-grid">
+          <div class="form-group">
+            <label>Book Title</label>
+            <input type="text" id="bookTitle" placeholder="e.g., Atomic Habits" required />
+          </div>
+          <div class="form-group">
+            <label>Author</label>
+            <input type="text" id="bookAuthor" placeholder="e.g., James Clear" required />
+          </div>
+          <div class="form-group">
+            <label>Genre / Category</label>
+            <input type="text" id="bookGenre" placeholder="e.g., Strategy, Fiction" required />
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="bookStatus">
+              <option value="Reading">Reading</option>
+              <option value="Completed">Completed</option>
+              <option value="Want to Read">Want to Read</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Progress (%)</label>
+            <input type="number" min="0" max="100" id="bookProgress" value="25" required />
+          </div>
+          <div class="form-group">
+            <label>Rating (1-5)</label>
+            <select id="bookRating">
+              <option value="5">5 &starf; Masterpiece</option>
+              <option value="4">4 &starf; Excellent</option>
+              <option value="3">3 &starf; Good</option>
+              <option value="2">2 &starf; Fair</option>
+              <option value="1">1 &starf; Low</option>
+            </select>
+          </div>
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label>Key Takeaways &amp; Notes</label>
+            <input type="text" id="bookNotes" placeholder="Core insights, memorable quotes, or action items..." />
+          </div>
+          <div class="form-group">
+            <button type="submit" class="btn btn-primary">Add Book</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="grid-3" id="booksGrid"></div>
+    </section>
+
+    <!-- 5. SELF-EDUCATION -->
+    <section id="tab-education" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Self-Education &amp; Certifications</h2>
+          <p>Track courses, technical training, and credentials. Reaching 100% automatically awards Certified status.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="card-header"><h3 class="card-title">Add Course or Certification</h3></div>
+        <form id="eduForm" class="form-grid">
+          <div class="form-group">
+            <label>Course / Credential Name</label>
+            <input type="text" id="eduTitle" placeholder="e.g., QuickBooks Online ProAdvisor" required />
+          </div>
+          <div class="form-group">
+            <label>Platform / Institution</label>
+            <input type="text" id="eduPlatform" placeholder="e.g., Intuit Academy, Alison" required />
+          </div>
+          <div class="form-group">
+            <label>Progress (%)</label>
+            <input type="number" min="0" max="100" id="eduProgress" value="40" required />
+          </div>
+          <div class="form-group">
+            <label>Credential / Course Link (Optional)</label>
+            <input type="url" id="eduLink" placeholder="https://..." />
+          </div>
+          <div class="form-group">
+            <button type="submit" class="btn btn-primary">Add Course</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="grid-3" id="educationGrid"></div>
+    </section>
+
+    <!-- 6. HABIT TRACKER -->
+    <section id="tab-habits" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Daily Habit Rituals</h2>
+          <p>Build unshakeable consistency. Click any day pill across the rolling 7-day window to check off a habit.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="habitKpis"></div>
+
+      <div class="card" style="margin-bottom:1.5rem;">
+        <div class="card-header"><h3 class="card-title">Create New Habit</h3></div>
+        <form id="habitForm" class="form-grid">
+          <div class="form-group">
+            <label>Habit Name</label>
+            <input type="text" id="habitName" placeholder="e.g., Morning Mobility & Strength" required />
+          </div>
+          <div class="form-group">
+            <label>Pillar / Category</label>
+            <select id="habitCategory">
+              <option value="Vitality & Fitness">Vitality &amp; Fitness</option>
+              <option value="Deep Work & Craft">Deep Work &amp; Craft</option>
+              <option value="Mindfulness">Mindfulness</option>
+              <option value="Finance & Admin">Finance &amp; Admin</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Weekly Goal (Days)</label>
+            <select id="habitGoal">
+              <option value="7">7 days / week</option>
+              <option value="6">6 days / week</option>
+              <option value="5" selected>5 days / week</option>
+              <option value="4">4 days / week</option>
+              <option value="3">3 days / week</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <button type="submit" class="btn btn-primary">Add Habit</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="habitsListContainer"></div>
+    </section>
+
+    <!-- 7. MENTAL HEALTH & MOOD TRACKER -->
+    <section id="tab-wellness" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Mental Health &amp; Emotional Check-In</h2>
+          <p>Monitor mood patterns, energy reserves, stress levels, and private journal reflections.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="wellnessKpis"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Daily Check-In</h3></div>
+          <form id="wellnessForm" style="display:flex; flex-direction:column; gap:1rem;">
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="wellDate" required />
+            </div>
+
+            <div class="form-group">
+              <label>Overall Mood State</label>
+              <div class="mood-options" id="moodSelector">
+                <button type="button" class="mood-btn" data-score="1"><span class="score">1</span>Low</button>
+                <button type="button" class="mood-btn" data-score="2"><span class="score">2</span>Unsettled</button>
+                <button type="button" class="mood-btn" data-score="3"><span class="score">3</span>Steady</button>
+                <button type="button" class="mood-btn selected" data-score="4"><span class="score">4</span>Focused</button>
+                <button type="button" class="mood-btn" data-score="5"><span class="score">5</span>Radiant</button>
+              </div>
+              <input type="hidden" id="wellMood" value="4" />
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Energy Level: <strong id="energyValLabel">7</strong>/10</label>
+                <input type="range" id="wellEnergy" min="1" max="10" value="7" />
+              </div>
+              <div class="form-group">
+                <label>Stress Level: <strong id="stressValLabel">3</strong>/10</label>
+                <input type="range" id="wellStress" min="1" max="10" value="3" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Emotional &amp; Context Tags (Select any)</label>
+              <div class="tag-cloud" id="wellTagCloud">
+                <span class="tag-chip active" data-tag="Creative Flow">Creative Flow</span>
+                <span class="tag-chip" data-tag="Well Rested">Well Rested</span>
+                <span class="tag-chip" data-tag="Deep Focus">Deep Focus</span>
+                <span class="tag-chip" data-tag="Grateful">Grateful</span>
+                <span class="tag-chip" data-tag="Overwhelmed">Overwhelmed</span>
+                <span class="tag-chip" data-tag="Low Battery">Low Battery</span>
+                <span class="tag-chip" data-tag="Grounded">Grounded</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Private Reflection / Note</label>
+              <textarea id="wellNote" rows="2" placeholder="What contributed to your headspace today?"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Log Check-In</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Mood, Energy &amp; Stress Trajectory</h3>
+            <span class="badge badge-gold">Recent Logs</span>
+          </div>
+          <div class="chart-box" style="height:320px;"><canvas id="wellnessChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Reflection Journal History</h3></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Mood</th>
+                <th>Energy</th>
+                <th>Stress</th>
+                <th>Tags</th>
+                <th>Reflection</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="wellnessTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal for Editing Book Notes -->
+  <div class="modal-backdrop" id="noteModal">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 class="card-title" id="modalBookTitle">Book Notes</h3>
+        <button class="btn btn-sm" id="closeModalBtn">Close</button>
+      </div>
+      <div class="form-group" style="margin-bottom:1rem;">
+        <label>Key Takeaways &amp; Reflections</label>
+        <textarea id="modalNotesText" rows="5"></textarea>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+        <button class="btn btn-primary" id="saveModalNotesBtn">Save Notes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'exec_command_center_v2';
+
+    // Helper: Get ISO date string offset by days
+    function getDateOffset(daysOffset = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + daysOffset);
+      return d.toISOString().split('T')[0];
+    }
+
+    const todayStr = getDateOffset(0);
+
+    // Default Demo Data
+    const defaultState = {
+      theme: 'light',
+      finances: [
+        { id: 1, date: '2026-11-02', desc: 'Publishing Royalty Distribution', type: 'Income', category: 'Publishing & Sales', amount: 2850.00 },
+        { id: 2, date: '2026-11-05', desc: 'E-Commerce Storefront Payout', type: 'Income', category: 'Publishing & Sales', amount: 1420.00 },
+        { id: 3, date: '2026-11-08', desc: 'Design & Vector Suite Subscription', type: 'Expense', category: 'Software & Tools', amount: 54.99 },
+        { id: 4, date: '2026-11-12', desc: 'Organic Groceries & Wellness Apothecary', type: 'Expense', category: 'Wellness & Groceries', amount: 215.40 },
+        { id: 5, date: '2026-11-15', desc: 'Residential Lease & Utilities', type: 'Expense', category: 'Housing & Utilities', amount: 1450.00 },
+        { id: 6, date: '2026-10-03', desc: 'Publishing Royalty Distribution', type: 'Income', category: 'Publishing & Sales', amount: 2610.00 },
+        { id: 7, date: '2026-10-14', desc: 'Residential Lease & Utilities', type: 'Expense', category: 'Housing & Utilities', amount: 1450.00 },
+        { id: 8, date: '2026-10-20', desc: 'Reference Books & Course Materials', type: 'Expense', category: 'Education & Books', amount: 98.00 },
+        { id: 9, date: '2026-09-04', desc: 'Consulting & Editorial Retainer', type: 'Income', category: 'Client Services', amount: 3100.00 },
+        { id: 10, date: '2026-09-15', desc: 'Residential Lease & Utilities', type: 'Expense', category: 'Housing & Utilities', amount: 1450.00 }
+      ],
+      bills: [
+        { id: 101, vendor: 'Cloud Storage & Workspace Pro', amount: 19.99, cycle: 'Monthly', due: '2026-11-28', status: 'Upcoming' },
+        { id: 102, vendor: 'Fiber Internet Service', amount: 79.00, cycle: 'Monthly', due: '2026-11-26', status: 'Upcoming' },
+        { id: 103, vendor: 'Domain & E-Commerce Hosting', amount: 39.00, cycle: 'Monthly', due: '2026-11-10', status: 'Paid' },
+        { id: 104, vendor: 'LLC Annual Registered Agent', amount: 125.00, cycle: 'Annual', due: '2026-11-18', status: 'Paid' }
+      ],
+      books: [
+        { id: 201, title: 'The Psychology of Money', author: 'Morgan Housel', genre: 'Finance & Behavior', status: 'Completed', progress: 100, rating: 5, notes: 'Wealth is what you do not see. Compounding requires patience and emotional resilience.' },
+        { id: 202, title: 'Deep Work', author: 'Cal Newport', genre: 'Productivity', status: 'Reading', progress: 68, rating: 5, notes: 'Protect uninterrupted late-night or early-morning blocks for high-value creative output.' },
+        { id: 203, title: 'Story Genius', author: 'Lisa Cron', genre: 'Craft & Writing', status: 'Reading', progress: 42, rating: 4, notes: 'Focus on internal protagonist misbelief before plotting external scene beats.' }
+      ],
+      education: [
+        { id: 301, title: 'Bookkeeping & Financial Statement Foundations', platform: 'Alison', progress: 100, link: '' },
+        { id: 302, title: 'QuickBooks Online ProAdvisor Certification', platform: 'Intuit Academy', progress: 70, link: '' },
+        { id: 303, title: 'Small Business Corporate Compliance & Contracts', platform: 'Alison', progress: 45, link: '' }
+      ],
+      habits: [
+        { id: 401, name: 'Strength & Mobility Session', category: 'Vitality & Fitness', goal: 5, completedDates: [getDateOffset(-6), getDateOffset(-4), getDateOffset(-3), getDateOffset(-1), todayStr] },
+        { id: 402, name: '18:6 Fasting Window Discipline', category: 'Vitality & Fitness', goal: 6, completedDates: [getDateOffset(-5), getDateOffset(-4), getDateOffset(-3), getDateOffset(-2), getDateOffset(-1), todayStr] },
+        { id: 403, name: '90-Min Focused Writing Block', category: 'Deep Work & Craft', goal: 5, completedDates: [getDateOffset(-4), getDateOffset(-2), getDateOffset(-1)] },
+        { id: 404, name: 'Evening Ledger & Wind-Down Review', category: 'Mindfulness', goal: 7, completedDates: [getDateOffset(-3), getDateOffset(-2), getDateOffset(-1), todayStr] }
+      ],
+      wellness: [
+        { id: 501, date: getDateOffset(-4), mood: 3, energy: 6, stress: 5, tags: ['Grounded'], note: 'Steady progress on administrative filings.' },
+        { id: 502, date: getDateOffset(-3), mood: 4, energy: 7, stress: 3, tags: ['Creative Flow', 'Deep Focus'], note: 'Strong evening writing session; felt aligned.' },
+        { id: 503, date: getDateOffset(-2), mood: 5, energy: 8, stress: 2, tags: ['Well Rested', 'Grateful'], note: 'Completed workout early and cleared inbox.' },
+        { id: 504, date: getDateOffset(-1), mood: 4, energy: 7, stress: 3, tags: ['Deep Focus'], note: 'Reviewed monthly expenses and study modules.' },
+        { id: 505, date: todayStr, mood: 4, energy: 8, stress: 2, tags: ['Creative Flow', 'Grounded'], note: 'Calm, structured start to the week.' }
+      ]
+    };
+
+    let state = loadState();
+    let cashflowChartInstance = null;
+    let expenseChartInstance = null;
+    let wellnessChartInstance = null;
+    let editingBookId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return { ...JSON.parse(JSON.stringify(defaultState)), ...parsed };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    // Apply Theme
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+    }
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      applyTheme();
+      saveState();
+    });
+
+    // Tab Navigation
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        renderCharts();
+      });
+    });
+
+    // Month Filter
+    document.getElementById('monthFilter').addEventListener('change', renderAll);
+
+    // Export / Import / Reset
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `aligned-life-backup-${todayStr}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('importInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          state = { ...JSON.parse(JSON.stringify(defaultState)), ...imported };
+          applyTheme();
+          saveState();
+          alert('Backup restored successfully.');
+        } catch (err) {
+          alert('Invalid JSON backup file.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      if (confirm('Reset all dashboard modules back to sample demo data?')) {
+        state = JSON.parse(JSON.stringify(defaultState));
+        applyTheme();
+        saveState();
+      }
+    });
+
+    // Format Currency
+    function fmtMoney(num) {
+      return '$' + Number(num || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    // Filter Finances by Selected Month
+    function getFilteredFinances() {
+      const month = document.getElementById('monthFilter').value;
+      return state.finances.filter(f => month === 'ALL' || f.date.startsWith(month));
+    }
+
+    // 1. RENDER OVERVIEW
+    function renderOverview() {
+      const filteredFin = getFilteredFinances();
+      const income = filteredFin.filter(f => f.type === 'Income').reduce((s, f) => s + f.amount, 0);
+      const expense = filteredFin.filter(f => f.type === 'Expense').reduce((s, f) => s + f.amount, 0);
+      const net = income - expense;
+
+      const unpaidBills = state.bills.filter(b => b.status !== 'Paid');
+      const unpaidTotal = unpaidBills.reduce((s, b) => s + b.amount, 0);
+
+      const completedBooks = state.books.filter(b => b.status === 'Completed').length;
+      const avgEdu = state.education.length ? Math.round(state.education.reduce((s, e) => s + e.progress, 0) / state.education.length) : 0;
+
+      const doneToday = state.habits.filter(h => h.completedDates.includes(todayStr)).length;
+      const latestMood = state.wellness.length ? [...state.wellness].sort((a, b) => b.date.localeCompare(a.date))[0] : null;
+      const moodLabels = { 1: 'Low', 2: 'Unsettled', 3: 'Steady', 4: 'Focused', 5: 'Radiant' };
+
+      document.getElementById('overviewKpis').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Net Cash Flow</div>
+          <div class="kpi-value" style="color:${net >= 0 ? 'var(--success)' : 'var(--danger)'}">${fmtMoney(net)}</div>
+          <div class="kpi-sub">In: ${fmtMoney(income)} &bull; Out: ${fmtMoney(expense)}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Unpaid Bills</div>
+          <div class="kpi-value">${fmtMoney(unpaidTotal)}</div>
+          <div class="kpi-sub">${unpaidBills.length} pending obligation(s)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Library &amp; Learning</div>
+          <div class="kpi-value">${completedBooks} Books &bull; ${avgEdu}%</div>
+          <div class="kpi-sub">${state.books.length} total books &bull; ${state.education.length} courses</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Today's Habits</div>
+          <div class="kpi-value">${doneToday} / ${state.habits.length}</div>
+          <div class="kpi-sub">${state.habits.length ? Math.round((doneToday / state.habits.length) * 100) : 0}% daily ritual completion</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Latest Headspace</div>
+          <div class="kpi-value">${latestMood ? moodLabels[latestMood.mood] : '—'}</div>
+          <div class="kpi-sub">${latestMood ? `Energy ${latestMood.energy}/10 &bull; Stress ${latestMood.stress}/10` : 'No check-in yet'}</div>
+        </div>
+      `;
+
+      // Upcoming Bills Widget
+      document.getElementById('upcomingCountBadge').textContent = `${unpaidBills.length} Due`;
+      document.getElementById('overviewBillsList').innerHTML = unpaidBills.length
+        ? unpaidBills.map(b => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0; border-bottom:1px solid var(--border-color);">
+              <div>
+                <div style="font-weight:600; font-size:0.86rem;">${b.vendor}</div>
+                <div style="font-size:0.75rem; color:var(--text-muted);">Due ${b.due} &bull; ${fmtMoney(b.amount)}</div>
+              </div>
+              <button class="btn btn-sm" onclick="toggleBillStatus(${b.id})">Mark Paid</button>
+            </div>
+          `).join('')
+        : '<p style="font-size:0.85rem; color:var(--text-muted);">All bills are currently paid.</p>';
+
+      // Today's Habits Widget
+      document.getElementById('todayHabitBadge').textContent = `${doneToday}/${state.habits.length} Done`;
+      document.getElementById('overviewHabitsList').innerHTML = state.habits.map(h => {
+        const isDone = h.completedDates.includes(todayStr);
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0; border-bottom:1px solid var(--border-color);">
+            <span style="font-size:0.86rem; font-weight:500; ${isDone ? 'text-decoration:line-through; color:var(--text-muted);' : ''}">${h.name}</span>
+            <button class="btn btn-sm ${isDone ? 'btn-primary' : ''}" onclick="toggleHabitDate(${h.id}, '${todayStr}')">${isDone ? 'Done' : 'Check'}</button>
+          </div>
+        `;
+      }).join('');
+
+      // Active Growth Widget
+      const activeBooks = state.books.filter(b => b.status === 'Reading').slice(0, 2);
+      const activeCourses = state.education.filter(e => e.progress < 100).slice(0, 2);
+      document.getElementById('overviewGrowthList').innerHTML = `
+        ${activeBooks.map(b => `
+          <div style="margin-bottom:0.85rem;">
+            <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:600; margin-bottom:0.25rem;">
+              <span>Book: ${b.title}</span><span>${b.progress}%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${b.progress}%"></div></div>
+          </div>
+        `).join('')}
+        ${activeCourses.map(c => `
+          <div style="margin-bottom:0.85rem;">
+            <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:600; margin-bottom:0.25rem;">
+              <span>Course: ${c.title}</span><span>${c.progress}%</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${c.progress}%; background:var(--accent-secondary);"></div></div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    // 2. RENDER FINANCES
+    function renderFinances() {
+      const search = document.getElementById('finSearch').value.toLowerCase();
+      const typeFilter = document.getElementById('finTypeFilter').value;
+      const list = getFilteredFinances()
+        .filter(f => (typeFilter === 'ALL' || f.type === typeFilter))
+        .filter(f => f.desc.toLowerCase().includes(search) || f.category.toLowerCase().includes(search))
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      document.getElementById('financeTableBody').innerHTML = list.map(f => `
+        <tr>
+          <td>${f.date}</td>
+          <td style="font-weight:600;">${f.desc}</td>
+          <td><span class="badge badge-neutral">${f.category}</span></td>
+          <td><span class="badge ${f.type === 'Income' ? 'badge-success' : 'badge-danger'}">${f.type}</span></td>
+          <td style="font-weight:700; color:${f.type === 'Income' ? 'var(--success)' : 'var(--text-primary)'}">
+            ${f.type === 'Income' ? '+' : '-'}${fmtMoney(f.amount)}
+          </td>
+          <td><button class="btn btn-sm btn-danger" onclick="deleteFinance(${f.id})">Delete</button></td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('financeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.finances.push({
+        id: Date.now(),
+        date: document.getElementById('finDate').value,
+        desc: document.getElementById('finDesc').value.trim(),
+        type: document.getElementById('finType').value,
+        category: document.getElementById('finCategory').value,
+        amount: parseFloat(document.getElementById('finAmount').value)
+      });
+      e.target.reset();
+      document.getElementById('finDate').value = todayStr;
+      saveState();
+    });
+
+    document.getElementById('finSearch').addEventListener('input', renderFinances);
+    document.getElementById('finTypeFilter').addEventListener('change', renderFinances);
+
+    window.deleteFinance = (id) => {
+      state.finances = state.finances.filter(f => f.id !== id);
+      saveState();
+    };
+
+    // 3. RENDER BILLING
+    function renderBilling() {
+      const totalMonthly = state.bills.filter(b => b.cycle === 'Monthly').reduce((s, b) => s + b.amount, 0);
+      const paidSum = state.bills.filter(b => b.status === 'Paid').reduce((s, b) => s + b.amount, 0);
+      const dueSum = state.bills.filter(b => b.status !== 'Paid').reduce((s, b) => s + b.amount, 0);
+
+      document.getElementById('billingKpis').innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Monthly Recurring</div><div class="kpi-value">${fmtMoney(totalMonthly)}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Paid This Cycle</div><div class="kpi-value" style="color:var(--success)">${fmtMoney(paidSum)}</div></div>
+        <div class="kpi-card"><div class="kpi-label">Remaining Due</div><div class="kpi-value" style="color:var(--warning)">${fmtMoney(dueSum)}</div></div>
+      `;
+
+      document.getElementById('billingTableBody').innerHTML = state.bills
+        .sort((a, b) => a.due.localeCompare(b.due))
+        .map(b => {
+          const badgeClass = b.status === 'Paid' ? 'badge-success' : b.status === 'Overdue' ? 'badge-danger' : 'badge-warning';
+          return `
+            <tr>
+              <td style="font-weight:600;">${b.vendor}</td>
+              <td>${b.cycle}</td>
+              <td>${b.due}</td>
+              <td style="font-weight:700;">${fmtMoney(b.amount)}</td>
+              <td><span class="badge ${badgeClass}" onclick="toggleBillStatus(${b.id})">${b.status}</span></td>
+              <td><button class="btn btn-sm btn-danger" onclick="deleteBill(${b.id})">Delete</button></td>
+            </tr>
+          `;
+        }).join('');
+    }
+
+    document.getElementById('billForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.bills.push({
+        id: Date.now(),
+        vendor: document.getElementById('billVendor').value.trim(),
+        amount: parseFloat(document.getElementById('billAmount').value),
+        cycle: document.getElementById('billCycle').value,
+        due: document.getElementById('billDue').value,
+        status: document.getElementById('billStatus').value
+      });
+      e.target.reset();
+      saveState();
+    });
+
+    window.toggleBillStatus = (id) => {
+      const order = ['Upcoming', 'Paid', 'Overdue'];
+      const bill = state.bills.find(b => b.id === id);
+      if (bill) {
+        bill.status = order[(order.indexOf(bill.status) + 1) % order.length];
+        saveState();
+      }
+    };
+
+    window.deleteBill = (id) => {
+      state.bills = state.bills.filter(b => b.id !== id);
+      saveState();
+    };
+
+    // 4. RENDER BOOKS
+    function renderBooks() {
+      document.getElementById('booksGrid').innerHTML = state.books.map(b => `
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:0.85rem;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
+              <span class="badge ${b.status === 'Completed' ? 'badge-success' : 'badge-gold'}">${b.status}</span>
+              <span style="color:var(--accent-primary); font-size:0.85rem;">${'&starf;'.repeat(b.rating)}</span>
+            </div>
+            <h3 class="card-title" style="margin-top:0.6rem;">${b.title}</h3>
+            <p style="font-size:0.82rem; color:var(--text-secondary);">by ${b.author} &bull; ${b.genre}</p>
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.65rem; font-style:italic;">"${b.notes || 'No takeaways recorded yet.'}"</p>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:600; margin-bottom:0.3rem;">
+              <span>Progress</span><span>${b.progress}%</span>
+            </div>
+            <div class="progress-track" style="margin-bottom:0.75rem;"><div class="progress-fill" style="width:${b.progress}%"></div></div>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <button class="btn btn-sm" onclick="bumpBook(${b.id}, 15)">+15%</button>
+              <button class="btn btn-sm" onclick="openBookModal(${b.id})">Edit Notes</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteBook(${b.id})">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('bookForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const prog = Math.min(100, Math.max(0, parseInt(document.getElementById('bookProgress').value, 10)));
+      state.books.push({
+        id: Date.now(),
+        title: document.getElementById('bookTitle').value.trim(),
+        author: document.getElementById('bookAuthor').value.trim(),
+        genre: document.getElementById('bookGenre').value.trim(),
+        status: prog === 100 ? 'Completed' : document.getElementById('bookStatus').value,
+        progress: prog,
+        rating: parseInt(document.getElementById('bookRating').value, 10),
+        notes: document.getElementById('bookNotes').value.trim()
+      });
+      e.target.reset();
+      saveState();
+    });
+
+    window.bumpBook = (id, delta) => {
+      const b = state.books.find(x => x.id === id);
+      if (b) {
+        b.progress = Math.min(100, b.progress + delta);
+        if (b.progress === 100) b.status = 'Completed';
+        saveState();
+      }
+    };
+
+    window.deleteBook = (id) => {
+      state.books = state.books.filter(b => b.id !== id);
+      saveState();
+    };
+
+    window.openBookModal = (id) => {
+      const b = state.books.find(x => x.id === id);
+      if (!b) return;
+      editingBookId = id;
+      document.getElementById('modalBookTitle').textContent = b.title + ' — Takeaways';
+      document.getElementById('modalNotesText').value = b.notes || '';
+      document.getElementById('noteModal').classList.add('open');
+    };
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      document.getElementById('noteModal').classList.remove('open');
+    });
+
+    document.getElementById('saveModalNotesBtn').addEventListener('click', () => {
+      const b = state.books.find(x => x.id === editingBookId);
+      if (b) {
+        b.notes = document.getElementById('modalNotesText').value.trim();
+        saveState();
+      }
+      document.getElementById('noteModal').classList.remove('open');
+    });
+
+    // 5. RENDER SELF-EDUCATION
+    function renderEducation() {
+      document.getElementById('educationGrid').innerHTML = state.education.map(c => {
+        const isDone = c.progress >= 100;
+        return `
+          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between; gap:0.85rem;">
+            <div>
+              <span class="badge ${isDone ? 'badge-success' : 'badge-neutral'}">${isDone ? 'Certified / Completed' : 'In Progress'}</span>
+              <h3 class="card-title" style="margin-top:0.6rem;">${c.title}</h3>
+              <p style="font-size:0.82rem; color:var(--text-secondary);">Platform: ${c.platform}</p>
+              ${c.link ? `<a href="${c.link}" target="_blank" rel="noopener" style="font-size:0.78rem; color:var(--accent-primary); display:inline-block; margin-top:0.4rem;">View Credential &rarr;</a>` : ''}
+            </div>
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:600; margin-bottom:0.3rem;">
+                <span>Completion</span><span>${c.progress}%</span>
+              </div>
+              <div class="progress-track" style="margin-bottom:0.75rem;"><div class="progress-fill" style="width:${c.progress}%; background:var(--accent-secondary);"></div></div>
+              <div style="display:flex; gap:0.4rem; align-items:center;">
+                <button class="btn btn-sm" onclick="adjustEdu(${c.id}, -10)">-10%</button>
+                <button class="btn btn-sm" onclick="adjustEdu(${c.id}, 10)">+10%</button>
+                <button class="btn btn-sm btn-danger" onclick="deleteEdu(${c.id})">Delete</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('eduForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.education.push({
+        id: Date.now(),
+        title: document.getElementById('eduTitle').value.trim(),
+        platform: document.getElementById('eduPlatform').value.trim(),
+        progress: Math.min(100, Math.max(0, parseInt(document.getElementById('eduProgress').value, 10))),
+        link: document.getElementById('eduLink').value.trim()
+      });
+      e.target.reset();
+      saveState();
+    });
+
+    window.adjustEdu = (id, delta) => {
+      const c = state.education.find(x => x.id === id);
+      if (c) {
+        c.progress = Math.min(100, Math.max(0, c.progress + delta));
+        saveState();
+      }
+    };
+
+    window.deleteEdu = (id) => {
+      state.education = state.education.filter(c => c.id !== id);
+      saveState();
+    };
+
+    // 6. RENDER HABIT TRACKER
+    function getLast7Days() {
+      const days = [];
+      const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        days.push({
+          iso: d.toISOString().split('T')[0],
+          label: dayNames[d.getDay()]
+        });
+      }
+      return days;
+    }
+
+    function renderHabits() {
+      const last7 = getLast7Days();
+      const last7Set = new Set(last7.map(d => d.iso));
+
+      let totalChecks = 0;
+      let totalGoals = 0;
+      state.habits.forEach(h => {
+        totalChecks += h.completedDates.filter(d => last7Set.has(d)).length;
+        totalGoals += h.goal;
+      });
+      const weeklyRate = totalGoals ? Math.min(100, Math.round((totalChecks / totalGoals) * 100)) : 0;
+      const doneToday = state.habits.filter(h => h.completedDates.includes(todayStr)).length;
+
+      document.getElementById('habitKpis').innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Today's Completion</div><div class="kpi-value">${doneToday} / ${state.habits.length}</div></div>
+        <div class="kpi-card"><div class="kpi-label">7-Day Target Adherence</div><div class="kpi-value" style="color:var(--accent-secondary)">${weeklyRate}%</div></div>
+        <div class="kpi-card"><div class="kpi-label">Active Rituals</div><div class="kpi-value">${state.habits.length}</div></div>
+      `;
+
+      document.getElementById('habitsListContainer').innerHTML = state.habits.map(h => {
+        const weekCount = h.completedDates.filter(d => last7Set.has(d)).length;
+        return `
+          <div class="habit-row">
+            <div>
+              <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.2rem;">
+                <strong style="font-size:0.96rem;">${h.name}</strong>
+                <span class="badge badge-neutral">${h.category}</span>
+              </div>
+              <div style="font-size:0.78rem; color:var(--text-secondary);">
+                7-Day Score: <strong>${weekCount} / ${h.goal}</strong> days &bull; Total Logged: ${h.completedDates.length}
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap;">
+              <div class="habit-days">
+                ${last7.map(day => {
+                  const isDone = h.completedDates.includes(day.iso);
+                  return `
+                    <button type="button" class="day-pill ${isDone ? 'done' : ''}" onclick="toggleHabitDate(${h.id}, '${day.iso}')" title="${day.iso}">
+                      <span>${day.label}</span>
+                      <span class="check">${isDone ? '&#10003;' : '&bull;'}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              <button class="btn btn-sm btn-danger" onclick="deleteHabit(${h.id})">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('habitForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.habits.push({
+        id: Date.now(),
+        name: document.getElementById('habitName').value.trim(),
+        category: document.getElementById('habitCategory').value,
+        goal: parseInt(document.getElementById('habitGoal').value, 10),
+        completedDates: []
+      });
+      e.target.reset();
+      saveState();
+    });
+
+    window.toggleHabitDate = (id, isoDate) => {
+      const h = state.habits.find(x => x.id === id);
+      if (!h) return;
+      const idx = h.completedDates.indexOf(isoDate);
+      if (idx > -1) h.completedDates.splice(idx, 1);
+      else h.completedDates.push(isoDate);
+      saveState();
+    };
+
+    window.deleteHabit = (id) => {
+      state.habits = state.habits.filter(h => h.id !== id);
+      saveState();
+    };
+
+    // 7. RENDER MENTAL HEALTH & MOOD
+    document.querySelectorAll('.mood-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        document.getElementById('wellMood').value = btn.dataset.score;
+      });
+    });
+
+    document.getElementById('wellEnergy').addEventListener('input', (e) => {
+      document.getElementById('energyValLabel').textContent = e.target.value;
+    });
+
+    document.getElementById('wellStress').addEventListener('input', (e) => {
+      document.getElementById('stressValLabel').textContent = e.target.value;
+    });
+
+    document.querySelectorAll('#wellTagCloud .tag-chip').forEach(chip => {
+      chip.addEventListener('click', () => chip.classList.toggle('active'));
+    });
+
+    function renderWellness() {
+      const logs = [...state.wellness].sort((a, b) => b.date.localeCompare(a.date));
+      const avgMood = logs.length ? (logs.reduce((s, l) => s + l.mood, 0) / logs.length).toFixed(1) : '—';
+      const avgEnergy = logs.length ? (logs.reduce((s, l) => s + l.energy, 0) / logs.length).toFixed(1) : '—';
+      const avgStress = logs.length ? (logs.reduce((s, l) => s + l.stress, 0) / logs.length).toFixed(1) : '—';
+      const moodLabels = { 1: 'Low', 2: 'Unsettled', 3: 'Steady', 4: 'Focused', 5: 'Radiant' };
+
+      document.getElementById('wellnessKpis').innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">Average Mood</div><div class="kpi-value">${avgMood} / 5</div></div>
+        <div class="kpi-card"><div class="kpi-label">Average Energy</div><div class="kpi-value" style="color:var(--accent-secondary)">${avgEnergy} / 10</div></div>
+        <div class="kpi-card"><div class="kpi-label">Average Stress</div><div class="kpi-value">${avgStress} / 10</div></div>
+        <div class="kpi-card"><div class="kpi-label">Journal Entries</div><div class="kpi-value">${logs.length}</div></div>
+      `;
+
+      document.getElementById('wellnessTableBody').innerHTML = logs.map(l => `
+        <tr>
+          <td>${l.date}</td>
+          <td><span class="badge badge-gold">${l.mood}/5 &bull; ${moodLabels[l.mood]}</span></td>
+          <td>${l.energy}/10</td>
+          <td>${l.stress}/10</td>
+          <td>${(l.tags || []).map(t => `<span class="badge badge-neutral" style="margin-right:3px;">${t}</span>`).join('')}</td>
+          <td style="max-width:300px; font-size:0.82rem; color:var(--text-secondary);">${l.note || '—'}</td>
+          <td><button class="btn btn-sm btn-danger" onclick="deleteWellness(${l.id})">Delete</button></td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('wellnessForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const selectedTags = Array.from(document.querySelectorAll('#wellTagCloud .tag-chip.active')).map(c => c.dataset.tag);
+      state.wellness.push({
+        id: Date.now(),
+        date: document.getElementById('wellDate').value,
+        mood: parseInt(document.getElementById('wellMood').value, 10),
+        energy: parseInt(document.getElementById('wellEnergy').value, 10),
+        stress: parseInt(document.getElementById('wellStress').value, 10),
+        tags: selectedTags,
+        note: document.getElementById('wellNote').value.trim()
+      });
+      document.getElementById('wellNote').value = '';
+      saveState();
+    });
+
+    window.deleteWellness = (id) => {
+      state.wellness = state.wellness.filter(w => w.id !== id);
+      saveState();
+    };
+
+    // CHARTS
+    function renderCharts() {
+      const isDark = state.theme === 'dark';
+      const textColor = isDark ? '#b5afa2' : '#5c584f';
+      const gridColor = isDark ? '#2f2c27' : '#e2dcd0';
+      const goldColor = isDark ? '#cfa968' : '#8c6d3f';
+      const sageColor = isDark ? '#68a383' : '#2c4c3b';
+      const roseColor = isDark ? '#e06c6c' : '#a63a3a';
+
+      // 1. Monthly Cash Flow Bar Chart
+      const months = ['2026-09', '2026-10', '2026-11'];
+      const incData = months.map(m => state.finances.filter(f => f.date.startsWith(m) && f.type === 'Income').reduce((s, f) => s + f.amount, 0));
+      const expData = months.map(m => state.finances.filter(f => f.date.startsWith(m) && f.type === 'Expense').reduce((s, f) => s + f.amount, 0));
+
+      const cfCtx = document.getElementById('cashflowChart');
+      if (cfCtx) {
+        if (cashflowChartInstance) cashflowChartInstance.destroy();
+        cashflowChartInstance = new Chart(cfCtx, {
+          type: 'bar',
+          data: {
+            labels: ['Sep 2026', 'Oct 2026', 'Nov 2026'],
+            datasets: [
+              { label: 'Income', data: incData, backgroundColor: sageColor, borderRadius: 6 },
+              { label: 'Expenses', data: expData, backgroundColor: goldColor, borderRadius: 6 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: textColor } } },
+            scales: {
+              x: { ticks: { color: textColor }, grid: { color: gridColor } },
+              y: { ticks: { color: textColor }, grid: { color: gridColor } }
+            }
+          }
+        });
+      }
+
+      // 2. Expense Breakdown Doughnut
+      const filteredExp = getFilteredFinances().filter(f => f.type === 'Expense');
+      const catTotals = {};
+      filteredExp.forEach(f => { catTotals[f.category] = (catTotals[f.category] || 0) + f.amount; });
+
+      const exCtx = document.getElementById('expenseCategoryChart');
+      if (exCtx) {
+        if (expenseChartInstance) expenseChartInstance.destroy();
+        expenseChartInstance = new Chart(exCtx, {
+          type: 'doughnut',
+          data: {
+            labels: Object.keys(catTotals),
+            datasets: [{
+              data: Object.values(catTotals),
+              backgroundColor: [goldColor, sageColor, '#5b7c99', '#9c6b43', '#7c6a96', roseColor],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'right', labels: { color: textColor, boxWidth: 12 } } }
+          }
+        });
+      }
+
+      // 3. Wellness Trajectory Chart
+      const sortedLogs = [...state.wellness].sort((a, b) => a.date.localeCompare(b.date)).slice(-10);
+      const wCtx = document.getElementById('wellnessChart');
+      if (wCtx) {
+        if (wellnessChartInstance) wellnessChartInstance.destroy();
+        wellnessChartInstance = new Chart(wCtx, {
+          type: 'line',
+          data: {
+            labels: sortedLogs.map(l => l.date.slice(5)),
+            datasets: [
+              { label: 'Mood (x2 scale)', data: sortedLogs.map(l => l.mood * 2), borderColor: goldColor, backgroundColor: goldColor, tension: 0.35 },
+              { label: 'Energy (1-10)', data: sortedLogs.map(l => l.energy), borderColor: sageColor, backgroundColor: sageColor, tension: 0.35 },
+              { label: 'Stress (1-10)', data: sortedLogs.map(l => l.stress), borderColor: roseColor, backgroundColor: roseColor, tension: 0.35 }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: textColor } } },
+            scales: {
+              x: { ticks: { color: textColor }, grid: { color: gridColor } },
+              y: { min: 0, max: 10, ticks: { color: textColor }, grid: { color: gridColor } }
+            }
+          }
+        });
+      }
+    }
+
+    function renderAll() {
+      renderOverview();
+      renderFinances();
+      renderBilling();
+      renderBooks();
+      renderEducation();
+      renderHabits();
+      renderWellness();
+      renderCharts();
+    }
+
+    // Initialize Dates & App
+    document.getElementById('finDate').value = todayStr;
+    document.getElementById('billDue').value = todayStr;
+    document.getElementById('wellDate').value = todayStr;
+    applyTheme();
+    renderAll();
+  </script>
+</body>
+</html>
